@@ -1,0 +1,1 @@
+User: 10001:10001 | Labels: {"org.opencontainers.image.revision":"9d0ada777a95a79afd1c82a4bb16410d37b943be","org.opencontainers.image.source":"https://github.com/Damien-Esilv/a4-containerization","org.opencontainers.image.version":"0.2.0"}

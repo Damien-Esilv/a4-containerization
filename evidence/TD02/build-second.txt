@@ -1,0 +1,61 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.81kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 501B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 64B done
+#6 DONE 0.0s
+
+#7 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#7 resolve docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b done
+#7 DONE 0.0s
+
+#8 [builder 2/4] WORKDIR /build
+#8 CACHED
+
+#9 [builder 4/4] RUN pip install --no-cache-dir --prefix=/install --require-hashes -r requirements.txt
+#9 CACHED
+
+#10 [runtime 4/5] COPY --from=builder /install /usr/local
+#10 CACHED
+
+#11 [builder 3/4] COPY requirements.txt ./
+#11 CACHED
+
+#12 [runtime 2/5] RUN groupadd -g 10001 appgroup &&     useradd -u 10001 -g appgroup -m -s /bin/bash appuser
+#12 CACHED
+
+#13 [runtime 3/5] WORKDIR /app
+#13 CACHED
+
+#14 [runtime 5/5] COPY wsgi.py ./
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:22de93c8c23c548bcffed5bb7cebb1c63610332ec294d449bdcbb64f75d15a77 0.0s done
+#15 exporting config sha256:3e744aba183c0192adc18754c003dda7d9f176bbfad5ef4473bf92c2fb6efe58
+#15 exporting config sha256:3e744aba183c0192adc18754c003dda7d9f176bbfad5ef4473bf92c2fb6efe58 done
+#15 exporting attestation manifest sha256:e39157e635cb55846244d7210105d7ea752b7abb52c5003e8394b8239439edca done
+#15 exporting manifest list sha256:1ec4b98ca02a3291771ce2bf5c79ea06abe223ee6a55e35a711f5a8a58b02e61 done
+#15 naming to docker.io/library/delivery-api:9d0ada777a95a79afd1c82a4bb16410d37b943be done
+#15 unpacking to docker.io/library/delivery-api:9d0ada777a95a79afd1c82a4bb16410d37b943be done
+#15 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/v725hm1i1rhioj2g2lolcdetu

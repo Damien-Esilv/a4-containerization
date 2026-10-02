@@ -1,0 +1,4 @@
+ghcr.io/damien-esilv/a4-containerization/delivery-api@sha256:bed4135f9fde5368dcb1475bfb488f0edabeebeb0328b6eead7b898459706036: Pulling from damien-esilv/a4-containerization/delivery-api
+Digest: sha256:bed4135f9fde5368dcb1475bfb488f0edabeebeb0328b6eead7b898459706036
+Status: Image is up to date for ghcr.io/damien-esilv/a4-containerization/delivery-api@sha256:bed4135f9fde5368dcb1475bfb488f0edabeebeb0328b6eead7b898459706036
+ghcr.io/damien-esilv/a4-containerization/delivery-api@sha256:bed4135f9fde5368dcb1475bfb488f0edabeebeb0328b6eead7b898459706036
