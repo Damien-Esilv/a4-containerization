@@ -25,9 +25,15 @@ pull_image "$TARGET_IMAGE"
 EXPECTED_GIT_SHA="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$TARGET_IMAGE")"
 
 printf 'DELIVERY_API_IMAGE=%s\n' "$TARGET_IMAGE" > release.env
-cp release.env .env
+if [[ -f .env ]]; then
+  grep -v '^DELIVERY_API_IMAGE=' .env > .env.tmp || true
+  printf 'DELIVERY_API_IMAGE=%s\n' "$TARGET_IMAGE" >> .env.tmp
+  mv .env.tmp .env
+else
+  cp release.env .env
+fi
 
-docker compose --env-file release.env -p docker-delivery up -d --no-build --force-recreate --no-deps delivery-api
+docker compose -p docker-delivery up -d --no-build --force-recreate --no-deps delivery-api
 sleep 2
 
 export EXPECTED_GIT_SHA

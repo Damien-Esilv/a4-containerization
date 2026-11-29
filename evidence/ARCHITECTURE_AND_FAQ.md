@@ -117,3 +117,11 @@
     - Même après avoir passé les tests unitaires de la CI, une nouvelle version de l'image peut provoquer une **régression** en production (route qui casse, bug d'intégration avec la base, etc.).
     - **TD03 (`backup.sh` / `restore.sh`)** protège **les données** (la base PostgreSQL).
     - **TD06 (`rollback.sh`)** protège **le code / l'application** : il rebascule `release.env` et `delivery-api` vers l'ancien digest sain en quelques secondes, sans toucher au volume de données `td03-postgres-data`.
+
+17. **Qu'est-ce que GHCR et comment `deploy.sh` vérifie-t-il l'image ?**
+    - **GHCR (`ghcr.io`)** est le registre d'images Docker hébergé par GitHub.
+    - `deploy.sh` reçoit le `@sha256:...` produit par la CI, exécute `docker pull` (Docker recalcule localement le SHA-256 de l'image téléchargée et refuse si un seul bit diffère), vérifie le label OCI `org.opencontainers.image.revision`, met à jour `release.env`/`.env`, déploie uniquement `delivery-api` avec `--no-build`, puis lance `smoke.sh` (avec rollback automatique en cas d'échec).
+
+18. **Subtilité : que se passe-t-il si on télécharge une image déjà faite sur Internet sans passer par notre CI ?**
+    - Avec un **tag** seul (`docker pull python:3.12-slim`), on n'a aucune garantie que le tag n'a pas changé ou été remplacé sur le registre depuis hier.
+    - En **épinglant le `@sha256:...`** officiel de l'image tierce (comme dans `versions.env` et `compose.yaml` pour `postgres` et `nginx`), Docker recalcule le SHA-256 localement et garantit l'identité exacte de l'image, même sans notre CI.

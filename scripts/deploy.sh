@@ -37,10 +37,16 @@ EXPECTED_GIT_SHA="$(docker inspect --format '{{index .Config.Labels "org.opencon
 echo "==> Candidate OCI revision: ${EXPECTED_GIT_SHA:-unknown}"
 
 printf 'DELIVERY_API_IMAGE=%s\n' "$NEW_IMAGE" > release.env
-cp release.env .env
+if [[ -f .env ]]; then
+  grep -v '^DELIVERY_API_IMAGE=' .env > .env.tmp || true
+  printf 'DELIVERY_API_IMAGE=%s\n' "$NEW_IMAGE" >> .env.tmp
+  mv .env.tmp .env
+else
+  cp release.env .env
+fi
 
 echo "==> Deploying delivery-api only..."
-if ! docker compose --env-file release.env -p docker-delivery up -d --no-build --force-recreate --no-deps delivery-api; then
+if ! docker compose -p docker-delivery up -d --no-build --force-recreate --no-deps delivery-api; then
   echo "ERROR: compose up failed" >&2
   if [[ -n "$PREVIOUS_IMAGE" ]]; then
     ./scripts/rollback.sh
