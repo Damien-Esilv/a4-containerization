@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+pull_image() {
+  local img="$1"
+  if docker image inspect "$img" >/dev/null 2>&1; then
+    return 0
+  fi
+  docker pull "$img" 2>/dev/null || docker pull --platform linux/amd64 "$img"
+}
+
 TARGET_IMAGE="${1:-}"
 if [[ -z "$TARGET_IMAGE" && -f evidence/TD06/previous-release.env ]]; then
   TARGET_IMAGE="$(grep -E '^DELIVERY_API_IMAGE=' evidence/TD06/previous-release.env | head -n1 | cut -d= -f2- || true)"
@@ -12,7 +20,7 @@ if [[ ! "$TARGET_IMAGE" =~ @sha256:[a-f0-9]{64}$ ]]; then
 fi
 
 echo "==> Rolling back delivery-api to: $TARGET_IMAGE"
-docker pull "$TARGET_IMAGE"
+pull_image "$TARGET_IMAGE"
 
 EXPECTED_GIT_SHA="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$TARGET_IMAGE")"
 

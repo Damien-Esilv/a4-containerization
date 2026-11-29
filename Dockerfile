@@ -29,6 +29,9 @@ LABEL org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.revision="${GIT_SHA}" \
       org.opencontainers.image.source="${SOURCE_URL}"
 
+ENV APP_VERSION="${APP_VERSION}" \
+    GIT_SHA="${GIT_SHA}"
+
 # Sécurité : Création d'un utilisateur et groupe non-privilégié (UID/GID 10001)
 RUN groupadd -g 10001 appgroup && \
     useradd -u 10001 -g appgroup -m -s /bin/bash appuser

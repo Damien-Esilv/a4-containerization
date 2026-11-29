@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+pull_image() {
+  local img="$1"
+  if docker image inspect "$img" >/dev/null 2>&1; then
+    return 0
+  fi
+  docker pull "$img" 2>/dev/null || docker pull --platform linux/amd64 "$img"
+}
+
 if [[ $# -ne 1 ]]; then
   echo "Usage: $0 <registry/image@sha256:...>" >&2
   exit 64
@@ -23,7 +31,7 @@ if [[ -n "$PREVIOUS_IMAGE" ]]; then
 fi
 
 echo "==> Pulling candidate digest without building: $NEW_IMAGE"
-docker pull "$NEW_IMAGE"
+pull_image "$NEW_IMAGE"
 
 EXPECTED_GIT_SHA="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$NEW_IMAGE")"
 echo "==> Candidate OCI revision: ${EXPECTED_GIT_SHA:-unknown}"
