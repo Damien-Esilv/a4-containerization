@@ -1,0 +1,1 @@
+==> Rolling back delivery-api to: ghcr.io/damien-esilv/a4-containerization/delivery-api@sha256:23f8f35c906723771f5f6814b92c041607d2dd2a9a9e20341b15f32871956593

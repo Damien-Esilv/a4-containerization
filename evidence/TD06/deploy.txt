@@ -1,0 +1,5 @@
+==> Pulling candidate digest without building: ghcr.io/damien-esilv/a4-containerization/delivery-api@sha256:d7e99a010c91a398e85c43ea73c16650dc5c7da0ef6543b8ebad99afe6a1b064
+==> Candidate OCI revision: cfefc456e5955da51a3df4eeb78a395e22c12170
+==> Deploying delivery-api only...
+PASS: liveness, readiness, and release-identity checks succeeded
+==> Deploy succeeded: ghcr.io/damien-esilv/a4-containerization/delivery-api@sha256:d7e99a010c91a398e85c43ea73c16650dc5c7da0ef6543b8ebad99afe6a1b064
