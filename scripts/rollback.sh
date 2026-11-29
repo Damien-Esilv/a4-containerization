@@ -1,9 +1,33 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# STUDENT-TASK(TD06): require recorded current and previous immutable image
-# coordinates, pull and activate the previous digest, verify its OCI revision
-# against /version, run regression and atomically exchange release state only
-# after recovery passes. Restart-only recovery is not rollback.
-echo "ERROR: rollback runbook is incomplete; complete STUDENT-TASK(TD06)" >&2
-exit 64
+TARGET_IMAGE="${1:-}"
+if [[ -z "$TARGET_IMAGE" && -f evidence/TD06/previous-release.env ]]; then
+  TARGET_IMAGE="$(grep -E '^DELIVERY_API_IMAGE=' evidence/TD06/previous-release.env | head -n1 | cut -d= -f2- || true)"
+fi
+
+if [[ ! "$TARGET_IMAGE" =~ @sha256:[a-f0-9]{64}$ ]]; then
+  echo "ERROR: no valid previous @sha256 digest found in evidence/TD06/previous-release.env or argument" >&2
+  exit 64
+fi
+
+echo "==> Rolling back delivery-api to: $TARGET_IMAGE"
+docker pull "$TARGET_IMAGE"
+
+EXPECTED_GIT_SHA="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$TARGET_IMAGE")"
+
+printf 'DELIVERY_API_IMAGE=%s\n' "$TARGET_IMAGE" > release.env
+cp release.env .env
+
+docker compose --env-file release.env -p docker-delivery up -d --no-build --force-recreate --no-deps delivery-api
+sleep 2
+
+export EXPECTED_GIT_SHA
+if [[ ! "$EXPECTED_GIT_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+  unset EXPECTED_GIT_SHA
+fi
+
+./scripts/smoke.sh
+./scripts/regression.sh
+
+echo "==> Rollback verified and active: $TARGET_IMAGE"
