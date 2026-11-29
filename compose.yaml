@@ -49,6 +49,13 @@ services:
       - data
     expose:
       - "8000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz').read()"]
       interval: 15s
@@ -71,6 +78,14 @@ services:
         condition: service_healthy
     networks:
       - edge
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,mode=1777,size=16m
+      - /var/cache/nginx:rw,noexec,nosuid,uid=101,gid=101,mode=0755,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     healthcheck:
       test: ["CMD-SHELL", "nc -z 127.0.0.1 8080 || exit 1"]
       interval: 15s

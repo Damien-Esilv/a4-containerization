@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 29 Nov 2026 18:52:25 GMT
+Content-Type: application/json
+Content-Length: 43
+Connection: keep-alive
+X-Request-ID: a194fa51-d031-4e04-b2fe-463a61e515a2
+
+{"dependency":"postgres","status":"ready"}

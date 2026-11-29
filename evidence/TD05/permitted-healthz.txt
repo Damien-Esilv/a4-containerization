@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 29 Nov 2026 18:52:25 GMT
+Content-Type: application/json
+Content-Length: 45
+Connection: keep-alive
+X-Request-ID: d70b68b1-1803-4b54-b82d-84081de4d690
+
+{"application":"delivery-api","status":"ok"}
