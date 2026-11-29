@@ -22,7 +22,7 @@ FROM ${PYTHON_IMAGE} AS runtime
 # Déclaration des arguments de build requis pour les labels OCI
 ARG APP_VERSION="1.0.0"
 ARG GIT_SHA="unknown"
-ARG SOURCE_URL="https://github.com/example/project"
+ARG SOURCE_URL="https://github.com/Damien-Esilv/a4-containerization"
 
 # Ajout des labels standard OCI (Open Container Initiative)
 LABEL org.opencontainers.image.version="${APP_VERSION}" \
@@ -39,7 +39,8 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 
 # Copie exclusive des fichiers de l'application nécessaires à l'exécution
-COPY wsgi.py ./
+COPY --chown=10001:10001 wsgi.py ./
+COPY --chown=10001:10001 app/ ./app/
 
 # Passage à l'utilisateur non-privilégié
 USER 10001:10001

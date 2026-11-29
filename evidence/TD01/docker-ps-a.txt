@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS                              PORTS     NAMES
+0ef123762e3d   nginx     "/docker-entrypoint.…"   15 minutes ago   Exited (0) Less than a second ago             td01-web

@@ -1,0 +1,1 @@
+id=473a6427290eb5d2b3e5b8cb982d9a6a695f98bd9e632c7bc6db659a0296c9d7 state=running image=nginx

@@ -1,3 +1,10 @@
+# STUDENT-TASK(TD02): complete the context policy. Exclude GitHub metadata,
+# evidence/submission packs, local environments, caches, logs, backups and
+# tests that are not required by the runtime image. Prove the effective
+# context instead of treating this comment as evidence.
+
+
+
 # Minimal non-negotiable exclusions supplied for safety.
 .git
 .env
@@ -11,8 +18,38 @@ tests/
 evidence/
 README.md
 
+# GitHub metadata
+.github/
 
-# STUDENT-TASK(TD02): complete the context policy. Exclude GitHub metadata,
-# evidence/submission packs, local environments, caches, logs, backups and
-# tests that are not required by the runtime image. Prove the effective
-# context instead of treating this comment as evidence.
+# Evidences / Submissions packs & archives
+*.zip
+
+
+# Local environments / Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.npm/
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Backups & temp files
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db

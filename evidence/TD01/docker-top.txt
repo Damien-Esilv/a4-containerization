@@ -1,0 +1,4 @@
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                14695               14671               0                   16:02               ?                   00:00:00            nginx: master process nginx -g daemon off;
+message+            14760               14695               0                   16:02               ?                   00:00:00            nginx: worker process
+message+            14761               14695               0                   16:02               ?                   00:00:00            nginx: worker process

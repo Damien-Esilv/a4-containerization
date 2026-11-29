@@ -1,0 +1,5 @@
+IMAGE                                                                                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.22                                                                                           5291449c3df7       12.8MB         3.88MB        
+hello-world:latest                                                                                    5e2309035332       25.9kB         9.49kB   U    
+nginx:latest                                                                                          abe47724e466        242MB         66.3MB        
+nginxinc/nginx-unprivileged@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705   8059701048a6       81.5MB         23.1MB        
