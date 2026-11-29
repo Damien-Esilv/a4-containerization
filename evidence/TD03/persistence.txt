@@ -1,0 +1,8 @@
+/postgres -> a00c36c6a7f3a819e2f877c0be83b8e83870055caeefb50558012488c19a1fc0
+/delivery-api -> ef892d5d25099fe744855f3166dbb93d63e0e07e243655682c8039aa0f84b184
+{"items":[{"created_at":"Sat, 28 Nov 2026 21:01:41 GMT","id":1,"name":"td03-api-item"}]}
+ id |     note     
+----+--------------
+  1 | TD03-PERSIST
+(1 row)
+

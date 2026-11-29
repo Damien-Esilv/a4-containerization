@@ -1,0 +1,82 @@
+(containerization_technologies) damien@mac project_starter % chmod +x scripts/backup.sh scripts/restore.sh
+./scripts/backup.sh
+==> Création de la sauvegarde PostgreSQL...
+==> Sauvegarde réussie dans evidence/TD03/backup.sql
+(containerization_technologies) damien@mac project_starter % ls -lh evidence/TD03/backup.sql
+-rw-r--r--@ 1 damien  staff   2.6K Nov 28 22:19 evidence/TD03/backup.sql
+
+(containerization_technologies) damien@mac project_starter % docker rm -f delivery-api postgres
+docker volume rm td03-postgres-data
+delivery-api
+postgres
+td03-postgres-data
+
+(containerization_technologies) damien@mac project_starter % docker volume create --label course.lab=TD03 --label course.environment=course-lab td03-postgres-data
+./scripts/td03-run.sh
+td03-postgres-data
+==> Nettoyage des anciens conteneurs s'ils existent...
+==> Lancement de PostgreSQL (Réseau privé, sans port public)...
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+fe17238df330fec454a5a648411c7dbc838d95be9a84e30b61a0f0c6e9405691
+==> Attente de la disponibilité de PostgreSQL...
+/var/run/postgresql:5432 - no response
+/var/run/postgresql:5432 - accepting connections
+==> PostgreSQL est prêt !
+==> Lancement de l'API Delivery (Réseau privé, sans port public)...
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+8a8f48e6261ce9e0c70a0dd5b2f7f3240ccfadfcc008e51ceebe96d46a300360
+==> Conteneurs démarrés avec succès.
+
+(containerization_technologies) damien@mac project_starter % docker exec postgres psql -U delivery_user -d delivery_db -c "SELECT * FROM items;"
+docker exec postgres psql -U delivery_user -d delivery_db -c "SELECT * FROM lab_marker;" || true
+ id | name | created_at 
+----+------+------------
+(0 rows)
+
+ERROR:  relation "lab_marker" does not exist
+LINE 1: SELECT * FROM lab_marker;
+                      ^
+
+(containerization_technologies) damien@mac project_starter % ./scripts/restore.sh
+docker run --rm --network td03-private curlimages/curl:8.10.1 --retry 5 --retry-connrefused -fsS http://delivery-api:8000/api/items
+docker exec postgres psql -U delivery_user -d delivery_db -c "SELECT * FROM lab_marker;"
+==> Restauration de la sauvegarde dans PostgreSQL...
+SET
+SET
+SET
+SET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+SET
+SET
+SET
+SET
+SET
+SET
+ERROR:  relation "items" already exists
+ALTER TABLE
+ERROR:  relation "items_id_seq" already exists
+ALTER SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+COPY 1
+COPY 1
+ setval 
+--------
+      1
+(1 row)
+
+ERROR:  multiple primary keys for table "items" are not allowed
+ALTER TABLE
+==> Restauration réussie !
+{"items":[{"created_at":"Sat, 28 Nov 2026 21:01:41 GMT","id":1,"name":"td03-api-item"}]}
+ id |     note     
+----+--------------
+  1 | TD03-PERSIST
+(1 row)
