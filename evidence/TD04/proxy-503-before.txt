@@ -1,0 +1,14 @@
+HTTP/1.1 503 Service Temporarily Unavailable
+Server: nginx
+Date: Sun, 29 Nov 2026 10:39:20 GMT
+Content-Type: text/html
+Content-Length: 190
+Connection: keep-alive
+
+<html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
