@@ -1,35 +1,32 @@
-name: Container delivery
+name: Container delivery (PART1)
 
 on:
   pull_request:
+    paths:
+      - .github/workflows/container-delivery.yml
+      - PART1/**
   push:
     branches:
       - main
       - coursework
     paths:
       - .github/workflows/container-delivery.yml
-      - .dockerignore
-      - Dockerfile
-      - app/**
-      - compose.yaml
-      - gunicorn.conf.py
-      - nginx/**
-      - requirements*.txt
-      - scripts/**
-      - tests/**
-      - wsgi.py
+      - PART1/**
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: container-delivery-${{ github.ref }}
+  group: container-delivery-part1-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PART1
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,6 +37,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: PART1/requirements-dev.txt
       - name: Test the supplied application contract
         run: |
           set -Eeuo pipefail
@@ -80,7 +78,7 @@ jobs:
         id: build
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
-          context: .
+          context: PART1
           push: true
           tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
           build-args: |

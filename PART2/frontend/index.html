@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParisRun — Parcours de course & GPS Art à Paris</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/styles.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="brand-badge">PR</div>
+        <div>
+          <h1>ParisRun</h1>
+          <p>Tracés monuments &amp; GPS Art sur Paris</p>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="monuments" role="tab" aria-selected="true">
+          Monuments
+        </button>
+        <button class="tab" data-tab="shape" role="tab" aria-selected="false">
+          Forme GPS Art
+        </button>
+        <button class="tab" data-tab="history" role="tab" aria-selected="false">
+          Historique
+        </button>
+      </nav>
+
+      <main class="panel-body">
+        <!-- TAB 1: MONUMENTS -->
+        <section id="tab-monuments" class="tab-panel active">
+          <div class="field">
+            <label>Type de parcours</label>
+            <div class="segmented" id="monument-mode-toggle">
+              <button type="button" class="seg-btn active" data-mode="loop">Boucle</button>
+              <button type="button" class="seg-btn" data-mode="point_to_point">Départ → Arrivée</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="start-select">Point de départ</label>
+              <button type="button" class="pick-btn" id="pick-start-btn">Cliquer sur carte</button>
+            </div>
+            <select id="start-select"></select>
+            <span class="coord-hint" id="start-coord-hint"></span>
+          </div>
+
+          <div class="field hidden" id="end-field">
+            <div class="field-head">
+              <label for="end-select">Point d'arrivée</label>
+              <button type="button" class="pick-btn" id="pick-end-btn">Cliquer sur carte</button>
+            </div>
+            <select id="end-select"></select>
+            <span class="coord-hint" id="end-coord-hint"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="distance-slider">Distance cible</label>
+              <strong id="distance-value">8 km</strong>
+            </div>
+            <input type="range" id="distance-slider" min="2" max="42" step="0.5" value="8" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="pace-select">Allure estimée</label>
+            </div>
+            <select id="pace-select">
+              <option value="4.5">4:30 min/km (Rapide)</option>
+              <option value="5.0">5:00 min/km (Soutenu)</option>
+              <option value="5.5" selected>5:30 min/km (Confort)</option>
+              <option value="6.0">6:00 min/km (Endurance)</option>
+              <option value="6.5">6:30 min/km (Footing doux)</option>
+            </select>
+          </div>
+
+          <button type="button" class="primary-btn" id="generate-monuments-btn">
+            Générer le tracé monuments
+          </button>
+        </section>
+
+        <!-- TAB 2: SHAPE / GPS ART -->
+        <section id="tab-shape" class="tab-panel">
+          <div class="field">
+            <label>Choisir une forme</label>
+            <div class="shape-grid" id="shape-picker">
+              <button type="button" class="shape-btn active" data-shape="heart">
+                <span>♥</span><small>Cœur</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="star">
+                <span>★</span><small>Étoile</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="circle">
+                <span>◯</span><small>Cercle</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="triangle">
+                <span>△</span><small>Triangle</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="lightning">
+                <span>⚡</span><small>Éclair</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="eiffel">
+                <span>▲</span><small>Tour Eiffel</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="crown">
+                <span>♛</span><small>Couronne</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="infinity">
+                <span>∞</span><small>Infini</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="diamond">
+                <span>◆</span><small>Diamant</small>
+              </button>
+              <button type="button" class="shape-btn" data-shape="butterfly">
+                <span>✿</span><small>Papillon</small>
+              </button>
+            </div>
+          </div>
+
+          <p class="helper-banner">
+            Glissez le point orange central ou cliquez n'importe où sur la carte pour déplacer la forme.
+          </p>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="shape-scale-slider">Taille de la forme</label>
+              <strong id="shape-scale-value">2.5 km</strong>
+            </div>
+            <input type="range" id="shape-scale-slider" min="0.8" max="10.0" step="0.2" value="2.5" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="shape-rotation-slider">Rotation</label>
+              <strong id="shape-rotation-value">0°</strong>
+            </div>
+            <input type="range" id="shape-rotation-slider" min="0" max="355" step="5" value="0" />
+          </div>
+
+          <button type="button" class="primary-btn" id="generate-shape-btn">
+            Caler la forme sur les rues
+          </button>
+        </section>
+
+        <!-- TAB 3: HISTORY (POSTGRESQL) -->
+        <section id="tab-history" class="tab-panel">
+          <div class="history-header">
+            <span>Trajets enregistrés en BDD</span>
+            <button type="button" class="ghost-btn" id="refresh-history-btn">Actualiser</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <p class="empty-state">Chargement de l'historique...</p>
+          </div>
+        </section>
+
+        <!-- ERROR / STATUS ALERT -->
+        <div id="alert-box" class="alert hidden" role="alert"></div>
+
+        <!-- ACTIVE ROUTE RESULT CARD -->
+        <section id="result-card" class="result-card hidden">
+          <div class="result-stats">
+            <div class="stat">
+              <span class="stat-label">Distance</span>
+              <strong id="res-distance">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Durée</span>
+              <strong id="res-duration">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Monuments</span>
+              <strong id="res-monument-count">0</strong>
+            </div>
+          </div>
+
+          <div class="monuments-chips" id="res-monuments"></div>
+
+          <div class="save-row">
+            <input
+              type="text"
+              id="route-name-input"
+              maxlength="120"
+              placeholder="Nom du parcours (ex: Boucle Louvre 8km)"
+            />
+            <button type="button" class="secondary-btn" id="save-route-btn">
+              Sauvegarder
+            </button>
+          </div>
+
+          <div class="export-row">
+            <a id="export-gmaps" class="export-btn gmaps" target="_blank" rel="noopener noreferrer">
+              Google Maps
+            </a>
+            <a id="export-amaps" class="export-btn amaps" target="_blank" rel="noopener noreferrer">
+              Apple Maps
+            </a>
+            <button type="button" id="export-gpx" class="export-btn gpx">
+              GPX
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="infra-bar">
+        <span class="pill" id="status-health">API: …</span>
+        <span class="pill" id="status-ready">DB: …</span>
+        <span class="pill muted" id="status-version">v…</span>
+      </footer>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div id="map-hint" class="map-hint hidden"></div>
+    </section>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>
