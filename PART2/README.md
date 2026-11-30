@@ -1,25 +1,25 @@
-# PART2 — ParisRun (Mise en application Docker)
+# PART2 — ParisRun (Real-World Docker Use Case)
 
-Application web de génération de tracés de course à pied dans Paris, construite en conservant **à l'identique** l'architecture Docker durcie des TDs (`PART1/`).
+Interactive web application for generating Paris running routes and GPS Art, built directly on the hardened 3-container Docker architecture from `PART1/`.
 
-## Fonctionnalités
-- **Carte interactive de Paris** (Leaflet + tuiles OpenStreetMap/Carto) avec catalogue de 26 monuments/parcs emblématiques.
-- **Mode Monuments** : génération de tracés piétons (**Boucle** ou **Départ → Arrivée**) calibrés autour d'une distance cible (2 à 25 km) via OSRM.
-- **Mode Forme (GPS Art)** : placement, redimensionnement et rotation d'une forme (`Cœur`, `Étoile`, `Cercle`, `Triangle`, `Éclair`) sur Paris, calée (*snapped*) sur les vraies rues.
-- **Exports** : ouverture directe de l'itinéraire piéton dans **Google Maps**, **Apple Maps**, ou téléchargement en **`.gpx`**.
-- **Persistance PostgreSQL** : sauvegarde, consultation et suppression des anciens trajets dans la table `routes`.
+## Features
+- **Interactive Paris Map** (Leaflet + OpenStreetMap tiles) with 30 curated iconic landmarks and parks.
+- **Monuments Mode**: generates pedestrian running routes (**Loop** or **Start → Finish**) calibrated to a target distance (2 to 42 km) via OSRM.
+- **GPS Art Shape Mode**: place, drag, resize, and rotate 10 high-finesse shapes (`Heart`, `Star`, `Circle`, `Triangle`, `Lightning`, `Eiffel Tower`, `Crown`, `Infinity`, `Diamond`, `Butterfly`) snapped onto real Paris streets.
+- **Exports**: open routes directly in **Google Maps** or **Apple Maps** (walking directions), or download a **`.gpx`** track.
+- **PostgreSQL Persistence**: save, browse, reload on the map, and delete past runs in the `routes` table.
 
-## Architecture Docker (fidèle à PART1)
+## Docker Architecture (Preserved from PART1)
 
-| Composant | PART1 (TD01–TD06) | PART2 (ParisRun) |
+| Component | PART1 (TD01–TD06) | PART2 (ParisRun) |
 | --- | --- | --- |
-| **Proxy frontal** | `proxy` (`nginx-unprivileged`, UID `101`, `127.0.0.1:8080`, `read_only`, `cap_drop: ALL`) | Identique + sert le frontend statique (`./frontend:ro`) et relaie `/api/*` |
-| **API Backend** | `delivery-api` (Flask + Gunicorn, UID `10001`, `read_only`, `cap_drop: ALL`) | `parisrun-api` (mêmes contraintes, zéro nouvelle dépendance Python) |
-| **Base de données** | `postgres` (`postgres:16-alpine`, réseau `data` `internal: true`, table `items`) | Identique, table dédiée `routes` |
-| **Secrets & Réseaux** | Volume secret `:ro` (`POSTGRES_PASSWORD_FILE`), réseaux `edge` + `data` | Volume `paris-run-postgres-secret` `:ro`, réseaux `edge` + `data` |
-| **Contrats** | `/healthz`, `/readyz`, `/version` | Conservés à l'identique + `/api/monuments`, `/api/routes*` |
+| **Reverse Proxy** | `proxy` (`nginx-unprivileged`, UID `101`, `127.0.0.1:8080`, `read_only`, `cap_drop: ALL`) | Same + serves static frontend (`./frontend:ro`) and proxies `/api/*` |
+| **Backend API** | `delivery-api` (Flask + Gunicorn, UID `10001`, `read_only`, `cap_drop: ALL`) | `parisrun-api` (same hardening, zero extra Python dependencies) |
+| **Database** | `postgres` (`postgres:16-alpine`, `data` network `internal: true`, `items` table) | Same, dedicated `routes` table |
+| **Secrets & Networks** | `:ro` secret volume (`POSTGRES_PASSWORD_FILE`), `edge` + `data` networks | `paris-run-postgres-secret` `:ro`, `edge` + `data` networks |
+| **Runtime Contracts** | `/healthz`, `/readyz`, `/version` | Preserved identically + `/api/monuments`, `/api/routes*` |
 
-## Démarrage rapide
+## Quickstart
 
 ```bash
 cd PART2
@@ -29,15 +29,15 @@ docker compose up -d --no-build
 ./scripts/smoke.sh
 ```
 
-Ouvrir ensuite [http://127.0.0.1:8080](http://127.0.0.1:8080).
+Then open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
-## Tests unitaires & Sauvegarde
+## Unit Tests & Backup
 
 ```bash
-# Tests unitaires (offline, OSRM & PostgreSQL mockés)
+# Offline unit tests (OSRM & PostgreSQL mocked)
 python3 -m pytest -q
 
-# Backup / Restore PostgreSQL
+# PostgreSQL Backup / Restore
 ./scripts/backup.sh
 ./scripts/restore.sh
 ```

@@ -4,8 +4,8 @@
   const state = {
     monuments: [],
     monumentMode: "loop",
-    startCoord: { lat: 48.8530, lng: 2.3499, label: "Cathédrale Notre-Dame" },
-    endCoord: { lat: 48.8584, lng: 2.2945, label: "Tour Eiffel" },
+    startCoord: { lat: 48.8530, lng: 2.3499, label: "Notre-Dame Cathedral" },
+    endCoord: { lat: 48.8584, lng: 2.2945, label: "Eiffel Tower" },
     pickingTarget: null, // 'start' | 'end' | null
     shapeType: "heart",
     shapeCenter: { lat: 48.8606, lng: 2.3376 },
@@ -95,8 +95,8 @@
     if (state.pickingTarget) {
       mapHint.textContent =
         state.pickingTarget === "start"
-          ? "Cliquez sur la carte pour placer le départ"
-          : "Cliquez sur la carte pour placer l'arrivée";
+          ? "Click on the map to set the start point"
+          : "Click on the map to set the finish point";
       mapHint.classList.remove("hidden");
     } else {
       mapHint.classList.add("hidden");
@@ -210,7 +210,7 @@
       zIndexOffset: 1000,
     })
       .addTo(shapePreviewLayer)
-      .bindTooltip("Glisser pour déplacer la forme", { direction: "top", offset: [0, -10] });
+      .bindTooltip("Drag to move shape", { direction: "top", offset: [0, -10] });
 
     shapeCenterMarker.on("drag", (e) => {
       const pos = e.target.getLatLng();
@@ -245,7 +245,7 @@
         fillColor: "#22c55e",
         fillOpacity: 1,
       })
-        .bindPopup("Départ")
+        .bindPopup("Start")
         .addTo(routeLayer);
 
       if (route.mode === "point_to_point") {
@@ -256,7 +256,7 @@
           fillColor: "#ef4444",
           fillOpacity: 1,
         })
-          .bindPopup("Arrivée")
+          .bindPopup("Finish")
           .addTo(routeLayer);
       }
     }
@@ -353,8 +353,8 @@ ${trkpts}
 
       marker.bindPopup(
         `<strong>${m.name}</strong><br/><small>${m.description}</small><br/>
-         <button onclick="window.__setMonumentStart('${m.id}')">Départ ici</button>
-         <button onclick="window.__setMonumentEnd('${m.id}')">Arrivée ici</button>`
+         <button onclick="window.__setMonumentStart('${m.id}')">Set as start</button>
+         <button onclick="window.__setMonumentEnd('${m.id}')">Set as finish</button>`
       );
     });
 
@@ -384,7 +384,7 @@ ${trkpts}
   async function generateMonumentRoute() {
     clearAlert();
     generateMonumentsBtn.disabled = true;
-    generateMonumentsBtn.textContent = "Calcul du tracé sur Paris…";
+    generateMonumentsBtn.textContent = "Computing Paris route…";
     try {
       const payload = {
         mode: state.monumentMode,
@@ -402,20 +402,20 @@ ${trkpts}
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || data.error || "Erreur de génération");
+      if (!res.ok) throw new Error(data.message || data.error || "Route generation failed");
       displayRoute(data);
     } catch (err) {
       showAlert(err.message);
     } finally {
       generateMonumentsBtn.disabled = false;
-      generateMonumentsBtn.textContent = "Générer le tracé monuments";
+      generateMonumentsBtn.textContent = "Generate landmark route";
     }
   }
 
   async function generateShapeRoute() {
     clearAlert();
     generateShapeBtn.disabled = true;
-    generateShapeBtn.textContent = "Calage sur les rues de Paris…";
+    generateShapeBtn.textContent = "Snapping shape to streets…";
     try {
       const payload = {
         mode: "shape",
@@ -431,13 +431,13 @@ ${trkpts}
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || data.error || "Erreur de génération");
+      if (!res.ok) throw new Error(data.message || data.error || "Route generation failed");
       displayRoute(data);
     } catch (err) {
       showAlert(err.message);
     } finally {
       generateShapeBtn.disabled = false;
-      generateShapeBtn.textContent = "Caler la forme sur les rues";
+      generateShapeBtn.textContent = "Snap shape to streets";
     }
   }
 
@@ -447,7 +447,7 @@ ${trkpts}
     saveRouteBtn.disabled = true;
     try {
       const payload = {
-        name: routeNameInput.value.trim() || "Parcours ParisRun",
+        name: routeNameInput.value.trim() || "ParisRun Route",
         mode: state.currentRoute.mode,
         shape_type: state.currentRoute.shape_type,
         target_distance_km: state.currentRoute.target_distance_km,
@@ -463,10 +463,10 @@ ${trkpts}
         body: JSON.stringify(payload),
       });
       const saved = await res.json();
-      if (!res.ok) throw new Error(saved.message || saved.error || "Erreur sauvegarde");
-      saveRouteBtn.textContent = "Enregistré ✓";
+      if (!res.ok) throw new Error(saved.message || saved.error || "Failed to save route");
+      saveRouteBtn.textContent = "Saved ✓";
       setTimeout(() => {
-        saveRouteBtn.textContent = "Sauvegarder";
+        saveRouteBtn.textContent = "Save";
       }, 1800);
       loadHistory();
     } catch (err) {
@@ -482,7 +482,7 @@ ${trkpts}
       const data = await res.json();
       const routes = data.routes || [];
       if (!routes.length) {
-        historyList.innerHTML = '<p class="empty-state">Aucun trajet enregistré en base pour le moment.</p>';
+        historyList.innerHTML = '<p class="empty-state">No routes saved in database yet.</p>';
         return;
       }
       historyList.innerHTML = "";
@@ -490,8 +490,8 @@ ${trkpts}
         const card = document.createElement("div");
         card.className = "history-item";
         const modeLabel =
-          r.mode === "shape" ? `Forme (${r.shape_type})` : r.mode === "loop" ? "Boucle" : "A → B";
-        const dateStr = new Date(r.created_at).toLocaleDateString("fr-FR", {
+          r.mode === "shape" ? `Shape (${r.shape_type})` : r.mode === "loop" ? "Loop" : "A → B";
+        const dateStr = new Date(r.created_at).toLocaleDateString("en-US", {
           day: "2-digit",
           month: "short",
           hour: "2-digit",
@@ -504,11 +504,11 @@ ${trkpts}
             <span class="badge">${modeLabel}</span>
           </div>
           <div class="history-meta">
-            ${r.actual_distance_km} km · ${formatDuration(r.duration_min)} · ${(r.monuments || []).length} monuments · ${dateStr}
+            ${r.actual_distance_km} km · ${formatDuration(r.duration_min)} · ${(r.monuments || []).length} landmarks · ${dateStr}
           </div>
           <div class="history-actions">
-            <button type="button" class="load-btn">Afficher sur carte</button>
-            <button type="button" class="del-btn">Supprimer</button>
+            <button type="button" class="load-btn">Show on map</button>
+            <button type="button" class="del-btn">Delete</button>
           </div>
         `;
 
@@ -528,7 +528,7 @@ ${trkpts}
         historyList.appendChild(card);
       });
     } catch {
-      historyList.innerHTML = '<p class="empty-state">Impossible de charger PostgreSQL.</p>';
+      historyList.innerHTML = '<p class="empty-state">Unable to reach PostgreSQL.</p>';
     }
   }
 
@@ -625,11 +625,11 @@ ${trkpts}
   map.on("click", (e) => {
     const activeTab = document.querySelector(".tab.active")?.dataset.tab;
     if (state.pickingTarget === "start") {
-      state.startCoord = { lat: e.latlng.lat, lng: e.latlng.lng, label: "Point carte" };
+      state.startCoord = { lat: e.latlng.lat, lng: e.latlng.lng, label: "Map pin" };
       updateCoordHints();
       setPickMode(null);
     } else if (state.pickingTarget === "end") {
-      state.endCoord = { lat: e.latlng.lat, lng: e.latlng.lng, label: "Point carte" };
+      state.endCoord = { lat: e.latlng.lat, lng: e.latlng.lng, label: "Map pin" };
       updateCoordHints();
       setPickMode(null);
     } else if (activeTab === "shape") {

@@ -6,19 +6,19 @@ from typing import Any
 PARIS_MONUMENTS: list[dict[str, Any]] = [
     {
         "id": "tour-eiffel",
-        "name": "Tour Eiffel",
+        "name": "Eiffel Tower",
         "category": "monument",
         "lat": 48.8584,
         "lng": 2.2945,
-        "description": "Champ-de-Mars, 7e arr.",
+        "description": "Champ-de-Mars, 7th arr.",
     },
     {
         "id": "trocadero",
-        "name": "Esplanade du Trocadéro",
+        "name": "Trocadéro Esplanade",
         "category": "place",
         "lat": 48.8626,
         "lng": 2.2873,
-        "description": "Vue panoramique sur la Tour Eiffel",
+        "description": "Panoramic view of the Eiffel Tower",
     },
     {
         "id": "arc-de-triomphe",
@@ -42,7 +42,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "pont",
         "lat": 48.8639,
         "lng": 2.3135,
-        "description": "Pont emblématique sur la Seine",
+        "description": "Iconic ornate bridge over the Seine",
     },
     {
         "id": "invalides",
@@ -50,7 +50,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "monument",
         "lat": 48.8566,
         "lng": 2.3126,
-        "description": "Esplanade des Invalides, 7e arr.",
+        "description": "Esplanade des Invalides, 7th arr.",
     },
     {
         "id": "concorde",
@@ -58,15 +58,15 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "place",
         "lat": 48.8656,
         "lng": 2.3212,
-        "description": "Obélisque de Louxor",
+        "description": "Luxor Obelisk",
     },
     {
         "id": "tuileries",
-        "name": "Jardin des Tuileries",
+        "name": "Tuileries Garden",
         "category": "parc",
         "lat": 48.8635,
         "lng": 2.3275,
-        "description": "Promenade royale entre Concorde et Louvre",
+        "description": "Royal promenade between Concorde and Louvre",
     },
     {
         "id": "musee-orsay",
@@ -74,23 +74,23 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "monument",
         "lat": 48.8600,
         "lng": 2.3266,
-        "description": "Quai Anatole-France, Rive Gauche",
+        "description": "Quai Anatole-France, Left Bank",
     },
     {
         "id": "louvre",
-        "name": "Pyramide du Louvre",
+        "name": "Louvre Pyramid",
         "category": "monument",
         "lat": 48.8606,
         "lng": 2.3376,
-        "description": "Cour Napoléon, 1er arr.",
+        "description": "Cour Napoléon, 1st arr.",
     },
     {
         "id": "palais-royal",
-        "name": "Jardin du Palais-Royal",
+        "name": "Palais-Royal Garden",
         "category": "parc",
         "lat": 48.8648,
         "lng": 2.3379,
-        "description": "Colonnes de Buren et galeries",
+        "description": "Buren Columns and historic arcades",
     },
     {
         "id": "place-vendome",
@@ -98,7 +98,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "place",
         "lat": 48.8675,
         "lng": 2.3294,
-        "description": "Colonne Vendôme, 1er arr.",
+        "description": "Vendôme Column, 1st arr.",
     },
     {
         "id": "opera-garnier",
@@ -106,7 +106,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "monument",
         "lat": 48.8719,
         "lng": 2.3316,
-        "description": "Palais Garnier, 9e arr.",
+        "description": "Palais Garnier, 9th arr.",
     },
     {
         "id": "pont-neuf",
@@ -114,7 +114,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "pont",
         "lat": 48.8571,
         "lng": 2.3413,
-        "description": "Pointe de l'Île de la Cité",
+        "description": "Western tip of Île de la Cité",
     },
     {
         "id": "sainte-chapelle",
@@ -126,19 +126,19 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
     },
     {
         "id": "notre-dame",
-        "name": "Cathédrale Notre-Dame",
+        "name": "Notre-Dame Cathedral",
         "category": "monument",
         "lat": 48.8530,
         "lng": 2.3499,
-        "description": "Île de la Cité, 4e arr.",
+        "description": "Île de la Cité, 4th arr.",
     },
     {
         "id": "luxembourg",
-        "name": "Jardin du Luxembourg",
+        "name": "Luxembourg Gardens",
         "category": "parc",
         "lat": 48.8462,
         "lng": 2.3372,
-        "description": "Bassin central et Palais du Sénat",
+        "description": "Central pond and Senate Palace",
     },
     {
         "id": "pantheon",
@@ -146,7 +146,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "monument",
         "lat": 48.8462,
         "lng": 2.3464,
-        "description": "Montagne Sainte-Geneviève, 5e arr.",
+        "description": "Montagne Sainte-Geneviève, 5th arr.",
     },
     {
         "id": "place-des-vosges",
@@ -154,7 +154,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "place",
         "lat": 48.8556,
         "lng": 2.3655,
-        "description": "Le Marais, 4e arr.",
+        "description": "Le Marais, 4th arr.",
     },
     {
         "id": "bastille",
@@ -162,7 +162,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "place",
         "lat": 48.8532,
         "lng": 2.3692,
-        "description": "Colonne de Juillet, 11e arr.",
+        "description": "July Column, 11th arr.",
     },
     {
         "id": "canal-saint-martin",
@@ -170,15 +170,15 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8717,
         "lng": 2.3655,
-        "description": "Écluses et passerelles du 10e arr.",
+        "description": "Locks and footbridges, 10th arr.",
     },
     {
         "id": "sacre-coeur",
-        "name": "Basilique du Sacré-Cœur",
+        "name": "Sacré-Cœur Basilica",
         "category": "monument",
         "lat": 48.8867,
         "lng": 2.3431,
-        "description": "Butte Montmartre, 18e arr.",
+        "description": "Montmartre hill, 18th arr.",
     },
     {
         "id": "moulin-rouge",
@@ -194,7 +194,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8797,
         "lng": 2.3090,
-        "description": "Rotonde et allées ombragées, 8e arr.",
+        "description": "Rotunda and shaded alleys, 8th arr.",
     },
     {
         "id": "buttes-chaumont",
@@ -202,7 +202,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8809,
         "lng": 2.3828,
-        "description": "Temple de la Sibylle, 19e arr.",
+        "description": "Temple de la Sibylle, 19th arr.",
     },
     {
         "id": "parc-montsouris",
@@ -210,7 +210,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8225,
         "lng": 2.3381,
-        "description": "Grand parc du sud parisien, 14e arr.",
+        "description": "Southern Paris park, 14th arr.",
     },
     {
         "id": "parc-villette",
@@ -218,7 +218,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8938,
         "lng": 2.3908,
-        "description": "Grande Halle et Géode, 19e arr.",
+        "description": "Grande Halle & La Géode, 19th arr.",
     },
     {
         "id": "parc-bercy",
@@ -226,7 +226,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8359,
         "lng": 2.3822,
-        "description": "Jardins et passerelle Simone-de-Beauvoir, 12e arr.",
+        "description": "Gardens & Simone-de-Beauvoir footbridge, 12th arr.",
     },
     {
         "id": "bois-boulogne",
@@ -234,7 +234,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8625,
         "lng": 2.2610,
-        "description": "Allées du Bois de Boulogne, 16e arr.",
+        "description": "Bois de Boulogne trails, 16th arr.",
     },
     {
         "id": "bois-vincennes",
@@ -242,7 +242,7 @@ PARIS_MONUMENTS: list[dict[str, Any]] = [
         "category": "parc",
         "lat": 48.8315,
         "lng": 2.4112,
-        "description": "Lac et pagode du Bois de Vincennes, 12e arr.",
+        "description": "Lake and pagoda in Bois de Vincennes, 12th arr.",
     },
 ]
 

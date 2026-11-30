@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParisRun — Parcours de course & GPS Art à Paris</title>
+  <title>ParisRun — Paris Running Routes &amp; GPS Art</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="/styles.css?v=3" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
@@ -19,19 +19,19 @@
         <div class="brand-badge">PR</div>
         <div>
           <h1>ParisRun</h1>
-          <p>Tracés monuments &amp; GPS Art sur Paris</p>
+          <p>Monument routes &amp; GPS Art in Paris</p>
         </div>
       </header>
 
       <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="monuments" role="tab" aria-selected="true">
-          Monuments
+          Landmarks
         </button>
         <button class="tab" data-tab="shape" role="tab" aria-selected="false">
-          Forme GPS Art
+          GPS Art Shape
         </button>
         <button class="tab" data-tab="history" role="tab" aria-selected="false">
-          Historique
+          History
         </button>
       </nav>
 
@@ -39,17 +39,17 @@
         <!-- TAB 1: MONUMENTS -->
         <section id="tab-monuments" class="tab-panel active">
           <div class="field">
-            <label>Type de parcours</label>
+            <label>Route type</label>
             <div class="segmented" id="monument-mode-toggle">
-              <button type="button" class="seg-btn active" data-mode="loop">Boucle</button>
-              <button type="button" class="seg-btn" data-mode="point_to_point">Départ → Arrivée</button>
+              <button type="button" class="seg-btn active" data-mode="loop">Loop</button>
+              <button type="button" class="seg-btn" data-mode="point_to_point">Start → Finish</button>
             </div>
           </div>
 
           <div class="field">
             <div class="field-head">
-              <label for="start-select">Point de départ</label>
-              <button type="button" class="pick-btn" id="pick-start-btn">Cliquer sur carte</button>
+              <label for="start-select">Start point</label>
+              <button type="button" class="pick-btn" id="pick-start-btn">Pick on map</button>
             </div>
             <select id="start-select"></select>
             <span class="coord-hint" id="start-coord-hint"></span>
@@ -57,8 +57,8 @@
 
           <div class="field hidden" id="end-field">
             <div class="field-head">
-              <label for="end-select">Point d'arrivée</label>
-              <button type="button" class="pick-btn" id="pick-end-btn">Cliquer sur carte</button>
+              <label for="end-select">Finish point</label>
+              <button type="button" class="pick-btn" id="pick-end-btn">Pick on map</button>
             </div>
             <select id="end-select"></select>
             <span class="coord-hint" id="end-coord-hint"></span>
@@ -66,7 +66,7 @@
 
           <div class="field">
             <div class="field-head">
-              <label for="distance-slider">Distance cible</label>
+              <label for="distance-slider">Target distance</label>
               <strong id="distance-value">8 km</strong>
             </div>
             <input type="range" id="distance-slider" min="2" max="42" step="0.5" value="8" />
@@ -74,67 +74,67 @@
 
           <div class="field">
             <div class="field-head">
-              <label for="pace-select">Allure estimée</label>
+              <label for="pace-select">Estimated pace</label>
             </div>
             <select id="pace-select">
-              <option value="4.5">4:30 min/km (Rapide)</option>
-              <option value="5.0">5:00 min/km (Soutenu)</option>
-              <option value="5.5" selected>5:30 min/km (Confort)</option>
+              <option value="4.5">4:30 min/km (Fast)</option>
+              <option value="5.0">5:00 min/km (Tempo)</option>
+              <option value="5.5" selected>5:30 min/km (Steady)</option>
               <option value="6.0">6:00 min/km (Endurance)</option>
-              <option value="6.5">6:30 min/km (Footing doux)</option>
+              <option value="6.5">6:30 min/km (Easy jog)</option>
             </select>
           </div>
 
           <button type="button" class="primary-btn" id="generate-monuments-btn">
-            Générer le tracé monuments
+            Generate landmark route
           </button>
         </section>
 
         <!-- TAB 2: SHAPE / GPS ART -->
         <section id="tab-shape" class="tab-panel">
           <div class="field">
-            <label>Choisir une forme</label>
+            <label>Choose a shape</label>
             <div class="shape-grid" id="shape-picker">
               <button type="button" class="shape-btn active" data-shape="heart">
-                <span>♥</span><small>Cœur</small>
+                <span>♥</span><small>Heart</small>
               </button>
               <button type="button" class="shape-btn" data-shape="star">
-                <span>★</span><small>Étoile</small>
+                <span>★</span><small>Star</small>
               </button>
               <button type="button" class="shape-btn" data-shape="circle">
-                <span>◯</span><small>Cercle</small>
+                <span>◯</span><small>Circle</small>
               </button>
               <button type="button" class="shape-btn" data-shape="triangle">
                 <span>△</span><small>Triangle</small>
               </button>
               <button type="button" class="shape-btn" data-shape="lightning">
-                <span>⚡</span><small>Éclair</small>
+                <span>⚡</span><small>Bolt</small>
               </button>
               <button type="button" class="shape-btn" data-shape="eiffel">
-                <span>▲</span><small>Tour Eiffel</small>
+                <span>▲</span><small>Eiffel</small>
               </button>
               <button type="button" class="shape-btn" data-shape="crown">
-                <span>♛</span><small>Couronne</small>
+                <span>♛</span><small>Crown</small>
               </button>
               <button type="button" class="shape-btn" data-shape="infinity">
-                <span>∞</span><small>Infini</small>
+                <span>∞</span><small>Infinity</small>
               </button>
               <button type="button" class="shape-btn" data-shape="diamond">
-                <span>◆</span><small>Diamant</small>
+                <span>◆</span><small>Diamond</small>
               </button>
               <button type="button" class="shape-btn" data-shape="butterfly">
-                <span>✿</span><small>Papillon</small>
+                <span>✿</span><small>Butterfly</small>
               </button>
             </div>
           </div>
 
           <p class="helper-banner">
-            Glissez le point orange central ou cliquez n'importe où sur la carte pour déplacer la forme.
+            Drag the center orange handle or click anywhere on the map to reposition the shape.
           </p>
 
           <div class="field">
             <div class="field-head">
-              <label for="shape-scale-slider">Taille de la forme</label>
+              <label for="shape-scale-slider">Shape size</label>
               <strong id="shape-scale-value">2.5 km</strong>
             </div>
             <input type="range" id="shape-scale-slider" min="0.8" max="10.0" step="0.2" value="2.5" />
@@ -149,18 +149,18 @@
           </div>
 
           <button type="button" class="primary-btn" id="generate-shape-btn">
-            Caler la forme sur les rues
+            Snap shape to streets
           </button>
         </section>
 
         <!-- TAB 3: HISTORY (POSTGRESQL) -->
         <section id="tab-history" class="tab-panel">
           <div class="history-header">
-            <span>Trajets enregistrés en BDD</span>
-            <button type="button" class="ghost-btn" id="refresh-history-btn">Actualiser</button>
+            <span>Saved routes in PostgreSQL</span>
+            <button type="button" class="ghost-btn" id="refresh-history-btn">Refresh</button>
           </div>
           <div id="history-list" class="history-list">
-            <p class="empty-state">Chargement de l'historique...</p>
+            <p class="empty-state">Loading history...</p>
           </div>
         </section>
 
@@ -175,11 +175,11 @@
               <strong id="res-distance">—</strong>
             </div>
             <div class="stat">
-              <span class="stat-label">Durée</span>
+              <span class="stat-label">Duration</span>
               <strong id="res-duration">—</strong>
             </div>
             <div class="stat">
-              <span class="stat-label">Monuments</span>
+              <span class="stat-label">Landmarks</span>
               <strong id="res-monument-count">0</strong>
             </div>
           </div>
@@ -191,10 +191,10 @@
               type="text"
               id="route-name-input"
               maxlength="120"
-              placeholder="Nom du parcours (ex: Boucle Louvre 8km)"
+              placeholder="Route name (e.g. Louvre Loop 8km)"
             />
             <button type="button" class="secondary-btn" id="save-route-btn">
-              Sauvegarder
+              Save
             </button>
           </div>
 
@@ -230,6 +230,6 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="/app.js?v=3"></script>
+  <script src="/app.js?v=4"></script>
 </body>
 </html>
