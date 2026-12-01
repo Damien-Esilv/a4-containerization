@@ -1,0 +1,22 @@
+Unable to find image 'curlimages/curl:8.5.0' locally
+8.5.0: Pulling from curlimages/curl
+4ca545ee6d5d: Pulling fs layer
+661ff4d9561e: Pulling fs layer
+fd8ebf61d35c: Pulling fs layer
+4ca545ee6d5d: Download complete
+fd8ebf61d35c: Download complete
+661ff4d9561e: Download complete
+661ff4d9561e: Pull complete
+fd8ebf61d35c: Pull complete
+4ca545ee6d5d: Pull complete
+Digest: sha256:08e466006f0860e54fc299378de998935333e0e130a15f6f98482e9f8dab3058
+Status: Downloaded newer image for curlimages/curl:8.5.0
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 01 Oct 2026 17:25:51 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 45
+X-Request-ID: ed5959b1-6cb5-48b3-bdff-c70a7fa8b929
+
+{"application":"delivery-api","status":"ok"}

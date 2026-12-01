@@ -1,0 +1,56 @@
+# Minimal non-negotiable exclusions supplied for safety.
+# .git
+# .env
+# .env.*
+# secrets
+# .docker-auth
+# .gh-auth
+
+# evidence/submission packs, local environments, caches, logs, backups and
+# tests that are not required by the runtime image. Prove the effective
+# context instead of treating this comment as evidence.
+
+# Minimal non-negotiable exclusions supplied for safety
+.git
+.gitignore
+.gitattributes
+.github
+.env
+.env.*
+secrets
+.docker-auth
+.gh-auth
+
+# Local Python & Virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Testing & Quality
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+test/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# CI & Evidence / Submissions
+evidence/
+reports/
+*.log
+*.tar.gz
+*.zip
+Dockerfile*
+.dockerignore
+README*

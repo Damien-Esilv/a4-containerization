@@ -1,0 +1,23 @@
+=== 1. Vérification du modèle Compose et du binding loopback ===
+127.0.0.1:8080
+API: non publiée (OK)
+Postgres: non publié (OK)
+=== 2. Vérification du digest API et de la survie de la donnée TD03 ===
+sha256:551f77f7c1fcb94da5f7d382eb9b636cfb1a686bb4e344bfb4b6e8c3f7dc1e03
+{"created_at":"Fri, 02 Oct 2026 11:46:06 GMT","id":34,"name":"api-synthetic-item"}
+=== 3. Vérification des preuves d'incident pré-réparation ===
+incident-status.txt: Présent
+incident-proxy-logs.txt: Présent
+incident-internal-api-check.txt: Présent
+incident-postgres-check.txt: Présent
+=== 4. Vérification post-réparation (Smoke + Régression) ===
+/healthz: OK
+/readyz: OK
+Vérification de la persistance de l'enregistrement TD03 via le proxy...
+Réponse reçue : {"created_at":"Fri, 02 Oct 2026 11:46:06 GMT","id":34,"name":"api-synthetic-item"}
+Test de régression validé avec succès !
+=== 5. Vérification de la complétude de OBSERVATIONS.md ===
+Symptôme 502 documenté
+Cause et réparation documentées
+Limites documentées
+--- TOUS LES CRITÈRES SONT VALIDÉS ---

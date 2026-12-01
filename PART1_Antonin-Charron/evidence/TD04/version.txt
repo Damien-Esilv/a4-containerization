@@ -1,0 +1,1 @@
+{"application":"delivery-api","environment":"course-lab","git_sha":"2e1153808bc4cbf5f92e89ed547cb45092e54f29","version":"0.2.0"}

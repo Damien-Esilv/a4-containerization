@@ -1,0 +1,1 @@
+PASS: runtime security contract verified for proxy, delivery-api, and postgres

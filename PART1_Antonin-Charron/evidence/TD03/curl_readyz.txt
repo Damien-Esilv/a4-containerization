@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Fri, 02 Oct 2026 12:37:05 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 43
+X-Request-ID: 59e951a9-e1fb-4750-bf30-f1203d4929b2
+
+{"dependency":"postgres","status":"ready"}

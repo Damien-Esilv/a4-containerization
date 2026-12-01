@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Wed, 30 Sep 2026 13:55:15 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 129
+X-Request-ID: a12acde6-f704-4d57-8092-645c963ceed8
+
+{"application":"delivery-api","environment":"course-lab","git_sha":"2e1153808bc4cbf5f92e89ed547cb45092e54f29","version":"0.2.0"}

@@ -1,0 +1,2 @@
+ERROR: immutable lowercase GHCR digest required (ghcr.io/<owner>/<repo>@sha256:<64-hex>), got: delivery-api:mutable-tag
+exit_code=1

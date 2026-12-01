@@ -1,0 +1,7 @@
+USER                PID                 PPID                COMMAND
+70                  2000                1976                postgres
+70                  2045                2000                postgres: checkpointer
+70                  2046                2000                postgres: background writer
+70                  2048                2000                postgres: walwriter
+70                  2049                2000                postgres: autovacuum launcher
+70                  2050                2000                postgres: logical replication launcher

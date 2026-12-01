@@ -1,0 +1,4 @@
+uid=10001(appuser) gid=10001(appgroup) groups=10001(appgroup)
+CapEff:	0000000000000000
+NoNewPrivs:	1
+secret_readable=true

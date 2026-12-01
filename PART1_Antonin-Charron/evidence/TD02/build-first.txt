@@ -1,0 +1,77 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.09kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 ...
+
+#3 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.9s
+
+#4 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#4 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.1s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#5 ...
+
+#6 [auth] library/python:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#5 DONE 0.5s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 904B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 231B done
+#8 DONE 0.0s
+
+#9 [runtime 1/6] FROM docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#9 resolve docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#9 resolve docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b 0.0s done
+#9 DONE 0.0s
+
+#10 [runtime 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [builder 2/4] WORKDIR /build
+#11 CACHED
+
+#12 [builder 3/4] COPY requirements.txt ./
+#12 CACHED
+
+#13 [builder 4/4] RUN pip install --no-deps --require-hashes --prefix=/install -r requirements.txt
+#13 CACHED
+
+#14 [runtime 3/6] RUN groupadd -g 10001 appgroup &&     useradd -u 10001 -g appgroup -s /sbin/nologin -M appuser
+#14 DONE 0.6s
+
+#15 [runtime 4/6] COPY --from=builder --chown=10001:10001 /install /opt/app
+#15 DONE 0.5s
+
+#16 [runtime 5/6] COPY --chown=10001:10001 wsgi.py ./
+#16 DONE 0.1s
+
+#17 [runtime 6/6] COPY --chown=10001:10001 app/ ./app/
+#17 DONE 0.1s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 1.3s done
+#18 exporting manifest sha256:3d3829ab03f025392f2ba8b75c77266166b34f2d3ffba5d6a584492581b969a9 0.0s done
+#18 exporting config sha256:e3fd97341d4ddf1b406343161d5318c261738616a31390d5022f525e71912482 0.0s done
+#18 exporting attestation manifest sha256:85c527765bf78b49ca7379c4c7f122622ce09d5e8e71cdcf80bda93f5972df72
+#18 exporting attestation manifest sha256:85c527765bf78b49ca7379c4c7f122622ce09d5e8e71cdcf80bda93f5972df72 0.1s done
+#18 exporting manifest list sha256:551f77f7c1fcb94da5f7d382eb9b636cfb1a686bb4e344bfb4b6e8c3f7dc1e03 0.0s done
+#18 naming to docker.io/library/delivery-api:2e1153808bc4cbf5f92e89ed547cb45092e54f29 done
+#18 unpacking to docker.io/library/delivery-api:2e1153808bc4cbf5f92e89ed547cb45092e54f29
+#18 unpacking to docker.io/library/delivery-api:2e1153808bc4cbf5f92e89ed547cb45092e54f29 0.5s done
+#18 DONE 2.0s

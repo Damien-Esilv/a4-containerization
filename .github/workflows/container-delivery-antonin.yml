@@ -1,0 +1,112 @@
+name: Container delivery (PART1_Antonin-Charron)
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/container-delivery-antonin.yml
+      - PART1_Antonin-Charron/**
+  push:
+    branches:
+      - main
+      - coursework
+    paths:
+      - .github/workflows/container-delivery-antonin.yml
+      - PART1_Antonin-Charron/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-delivery-part1-antonin-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PART1_Antonin-Charron
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: PART1_Antonin-Charron/requirements-dev.txt
+      - name: Test the supplied application contract
+        run: |
+          set -Eeuo pipefail
+          python -m pip install --require-hashes --requirement requirements-dev.txt
+          python -m compileall -q app tests
+          python -m pytest -q
+      - name: Scan delivery files for leaked credentials
+        run: |
+          set -Eeuo pipefail
+          bash scripts/scan_submission.sh Dockerfile compose.yaml nginx scripts app tests
+      - name: Lint Dockerfile with hadolint
+        run: |
+          set -Eeuo pipefail
+          docker run --rm -i hadolint/hadolint:v2.14.0@sha256:e9dbf5113239ef2bf696d20c8f28d3019a47c26a38c98b89344d3e2846c4d5f8 < Dockerfile
+
+  build-publish:
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image_digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set lowercase image name
+        run: |
+          echo "IMAGE_NAME=$(echo "ghcr.io/${{ github.repository }}/delivery-api-antonin" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+      - name: Build and push candidate image
+        id: build
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+        with:
+          context: PART1_Antonin-Charron
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          build-args: |
+            APP_VERSION=0.1.0+${{ github.sha }}
+            GIT_SHA=${{ github.sha }}
+            SOURCE_URL=${{ github.server_url }}/${{ github.repository }}
+      - name: Scan candidate image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }}
+          format: table
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Generate CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }}
+          format: cyclonedx
+          output: sbom-cyclonedx.json
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: delivery-api-antonin-sbom
+          path: sbom-cyclonedx.json
