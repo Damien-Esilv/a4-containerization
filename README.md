@@ -2,9 +2,10 @@
 
 ## Repository Structure
 
-This repository contains both the coursework practicals (`PART1`) and a real-world containerized application built on the exact same hardened Docker architecture (`PART2`):
+This repository contains the individual coursework practicals (`PART1_Damien-Catau` and `PART1_Antonin-Charron`) and the shared real-world containerized application built on the exact same hardened Docker architecture (`PART2`):
 
-- **[PART1/](./PART1/)** — Coursework TD01–TD06: hardened 3-service Docker architecture (`proxy` → `delivery-api` → `postgres`), isolated `edge` and `data` networks, file-based secrets, PostgreSQL backups/restores, Hadolint/Trivy scans, and GHCR digest-pinned CI/CD with rollback.
+- **[PART1_Damien-Catau/](./PART1_Damien-Catau/)** — **Damien Catau** · Coursework TD01–TD06: hardened 3-service Docker architecture (`proxy` → `delivery-api` → `postgres`), isolated `edge` and `data` networks, file-based secrets, PostgreSQL backups/restores, Hadolint/Trivy scans, and GHCR digest-pinned CI/CD with rollback.
+- **[PART1_Antonin-Charron/](./PART1_Antonin-Charron/)** — **Antonin Charron** · Coursework TD01–TD06: hardened 3-service Docker architecture (`proxy` → `delivery-api` → `postgres`), isolated `edge` and `data` networks, file-based secrets, PostgreSQL backups/restores, Hadolint/Trivy scans, and GHCR digest-pinned CI/CD with rollback.
 - **[PART2/](./PART2/)** — **ParisRun**: an interactive Paris running route & GPS Art web application built on the same 3-container hardened stack (`proxy` → `parisrun-api` → `postgres`), featuring monument-based loops and point-to-point runs (2–42 km), movable/rotatable street-snapped shapes, Google Maps / Apple Maps / GPX exports, and PostgreSQL route history.
 
 ---
