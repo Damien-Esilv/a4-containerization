@@ -1,31 +1,31 @@
 # TD04 — Compose Operations, Reverse Proxy and Incident Repair
 
 ## Step 1 — Turn the TD3 runtime into one Compose model
-- Vérification préalable des labels des anciens conteneurs TD03 (`delivery-api`, `postgres`) et du réseau `td03-private`, puis suppression uniquement de ces conteneurs et de l'ancien réseau en conservant intactes les données et les secrets dans les volumes nommés `td03-postgres-data` et `td03-postgres-secret`.
-- Complétion du fichier [`compose.yaml`](../../compose.yaml) avec les trois services (`postgres`, `delivery-api`, `proxy`), deux réseaux isolés (`edge` entre `proxy` et `delivery-api`, et `data` en mode `internal: true` entre `delivery-api` et `postgres`), les volumes externes TD03, les `healthcheck`, `depends_on` (`condition: service_healthy`), les budgets d'arrêt (`stop_grace_period`) et les limites CPU/RAM.
-- Validation de la syntaxe et sauvegarde de la configuration résolue dans [`resolved-compose.yaml`](resolved-compose.yaml).
+- Verified labels on the previous TD03 containers (`delivery-api`, `postgres`) and the `td03-private` network, then removed only those containers and the old network while keeping data and secrets intact in `td03-postgres-data` and `td03-postgres-secret`.
+- Completed [`compose.yaml`](../../compose.yaml) with the three services (`postgres`, `delivery-api`, `proxy`), two isolated networks (`edge` between `proxy` and `delivery-api`, and `data` with `internal: true` between `delivery-api` and `postgres`), external TD03 volumes, `healthcheck` probes, `depends_on` (`condition: service_healthy`), `stop_grace_period` budgets, and CPU/RAM limits.
+- Validated syntax and saved the resolved configuration to [`resolved-compose.yaml`](resolved-compose.yaml).
 
 ## Step 2 — Validate, start and record known-good behavior
-- Démarrage de la stack via `docker compose --env-file release.env -p docker-delivery up -d`.
-- Les trois conteneurs (`docker-delivery-postgres-1`, `docker-delivery-delivery-api-1`, `docker-delivery-proxy-1`) passent à l'état `Up (healthy)` ([`compose-ps.txt`](compose-ps.txt)).
-- Seul le service `proxy` publie le port `127.0.0.1:8080:8080` sur l'hôte ; `delivery-api` (`8000/tcp`) et `postgres` (`5432/tcp`) restent strictement internes.
+- Started the stack via `docker compose --env-file release.env -p docker-delivery up -d`.
+- All three containers (`docker-delivery-postgres-1`, `docker-delivery-delivery-api-1`, `docker-delivery-proxy-1`) reached `Up (healthy)` ([`compose-ps.txt`](compose-ps.txt)).
+- Only the `proxy` service publishes `127.0.0.1:8080:8080` on the host; `delivery-api` (`8000/tcp`) and `postgres` (`5432/tcp`) remain strictly internal.
 
 ## Step 3 — Reproduce and diagnose the supplied proxy incident
-- **Pourquoi un reverse proxy (explication générale) :** un *reverse proxy* (ici Nginx) est un serveur placé en façade devant les applications backend. Il reçoit les requêtes des clients et les transmet aux services internes. Ses principaux avantages sont :
-  1. **Point d'entrée unique & isolation :** seul le proxy est exposé sur l'hôte (`127.0.0.1:8080`), ce qui protège l'API et la base de données de tout accès direct.
-  2. **Sécurité & contrôle :** centralisation du chiffrement HTTPS/TLS, masquage des technologies internes (`server_tokens off`), filtrage des requêtes et limitation des timeouts.
-  3. **Observabilité & routage :** journalisation unifiée des accès/erreurs (`access_log`, `error_log`), ajout d'en-têtes standard (`X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`) et capacité à répartir la charge (*load balancing*) si l'on multiplie les instances de l'API.
-- **Incident reproduit :** les requêtes `GET /healthz` et `GET /readyz` sur `http://127.0.0.1:8080` renvoient `HTTP/1.1 503 Service Temporarily Unavailable` ([`proxy-503-before.txt`](proxy-503-before.txt)).
-- **Cause identifiée :** dans [`nginx/nginx.conf`](../../nginx/nginx.conf), le bloc `location /` contenait volontairement `return 503;` et ne relayait pas le trafic vers `delivery-api:8000`.
+- **Why use a reverse proxy:** a reverse proxy (Nginx here) sits in front of backend applications, receives client requests, and forwards them to internal services. Key benefits:
+  1. **Single entry point & isolation:** only the proxy is exposed on the host (`127.0.0.1:8080`), shielding the API and database from direct access.
+  2. **Security & control:** centralized HTTPS/TLS termination, hiding internal stack headers (`server_tokens off`), request filtering, and bounded timeouts.
+  3. **Observability & routing:** unified access/error logs (`access_log`, `error_log`), standard forwarding headers (`X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`), and load balancing if API replicas scale.
+- **Reproduced incident:** `GET /healthz` and `GET /readyz` on `http://127.0.0.1:8080` returned `HTTP/1.1 503 Service Temporarily Unavailable` ([`proxy-503-before.txt`](proxy-503-before.txt)).
+- **Root cause:** in [`nginx/nginx.conf`](../../nginx/nginx.conf), the `location /` block intentionally contained `return 503;` instead of proxying traffic to `delivery-api:8000`.
 
 ## Step 4 — Repair the smallest justified part and replay
-- Correction ciblée dans [`nginx/nginx.conf`](../../nginx/nginx.conf) :
-  - Ajout d'un bloc `location /` avec `proxy_pass $api_upstream;` (`http://delivery-api:8000`), les en-têtes `Host` / `X-Real-IP` / `X-Forwarded-*` et des timeouts bornés (`proxy_connect_timeout 3s`, `proxy_read_timeout 10s`, `proxy_send_timeout 10s`).
-  - Utilisation du résolveur DNS interne de Docker (`resolver 127.0.0.11 valid=10s ipv6=off;`) avec une variable `$api_upstream` : cela empêche Nginx de figer en cache l'adresse IP de `delivery-api` au démarrage et garantit que le proxy continue de fonctionner même après recréation du conteneur `delivery-api`.
-- Validation de la syntaxe (`nginx -t`) et redémarrage du proxy : `/healthz`, `/readyz` et `/api/items` répondent `200 OK` via `127.0.0.1:8080`, et restent accessibles après `--force-recreate` de `delivery-api` (`proxy-healthz-after.txt`, `proxy-readyz-after.txt`, `proxy-readyz-after-recreate.txt`).
+- Targeted fix in [`nginx/nginx.conf`](../../nginx/nginx.conf):
+  - Added a `location /` block with `proxy_pass $api_upstream;` (`http://delivery-api:8000`), `Host` / `X-Real-IP` / `X-Forwarded-*` headers, and bounded timeouts (`proxy_connect_timeout 3s`, `proxy_read_timeout 10s`, `proxy_send_timeout 10s`).
+  - Configured Docker's internal DNS resolver (`resolver 127.0.0.11 valid=10s ipv6=off;`) with a `$api_upstream` variable: this prevents Nginx from caching `delivery-api`'s IP at startup and ensures the proxy keeps working even after `delivery-api` is recreated.
+- Validated syntax (`nginx -t`) and restarted the proxy: `/healthz`, `/readyz`, and `/api/items` return `200 OK` via `127.0.0.1:8080` and remain reachable after `--force-recreate` on `delivery-api` (`proxy-healthz-after.txt`, `proxy-readyz-after.txt`, `proxy-readyz-after-recreate.txt`).
 
-## Step 5 — Checkpoint & Note d'architecture
+## Step 5 — Checkpoint & Architecture Note
 
-> **Note — Différence entre `Dockerfile` (Containerfile) et `compose.yaml` :**
-> - **`Dockerfile` (ou `Containerfile`)** décrit **comment construire une seule image** : il part d'une image de base (`FROM`), installe les dépendances (`RUN`), copie le code (`COPY`), définit l'utilisateur (`USER`) et la commande de lancement (`ENTRYPOINT`). Il ne gère ni les réseaux entre services, ni les volumes persistants entre conteneurs.
-> - **`compose.yaml`** décrit **comment faire tourner et connecter plusieurs conteneurs ensemble** à partir d'images déjà construites (ou à builder) : il orchestre les services (`postgres`, `delivery-api`, `proxy`), leurs réseaux isolés (`edge`, `data`), leurs volumes et secrets partagés, l'ordre de démarrage (`depends_on` + `healthcheck`), et les ports exposés sur l'hôte.
+> **Note — Difference between `Dockerfile` (Containerfile) and `compose.yaml`:**
+> - **`Dockerfile` (or `Containerfile`)** describes **how to build a single image**: base image (`FROM`), dependencies (`RUN`), code (`COPY`), runtime user (`USER`), and launch command (`ENTRYPOINT`). It does not manage inter-service networks or persistent multi-container volumes.
+> - **`compose.yaml`** describes **how to run and wire multiple containers together** from pre-built (or built) images: it orchestrates services (`postgres`, `delivery-api`, `proxy`), isolated networks (`edge`, `data`), shared volumes and secrets, startup ordering (`depends_on` + `healthcheck`), and host-exposed ports.
