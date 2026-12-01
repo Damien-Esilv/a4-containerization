@@ -1,3 +1,5 @@
+<!-- Personal architecture summary and technical FAQ sheet (TD01 to TD06) -->
+
 # Current Project Architecture & FAQ (TD01 → TD06)
 
 ## 1. Current Architecture and Component Communication
