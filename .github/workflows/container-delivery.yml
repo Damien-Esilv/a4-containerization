@@ -73,7 +73,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Set lowercase image name
         run: |
-          echo "IMAGE_NAME=$(echo "ghcr.io/${{ github.repository }}/delivery-api" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+          echo "IMAGE_NAME=$(echo "ghcr.io/${{ github.repository }}/delivery-api-damien" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
       - name: Build and push candidate image
         id: build
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
@@ -100,5 +100,5 @@ jobs:
       - name: Upload SBOM artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: delivery-api-sbom
+          name: delivery-api-damien-sbom
           path: sbom-cyclonedx.json
